@@ -6,7 +6,7 @@
   --text-muted: #555555;
   --link-color: #0056b3;
   --link-hover: #003366;
-  
+
   --font-body: 'Charter', 'Bitstream Charter', 'Source Serif Pro', 'Georgia', serif;
   --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
@@ -15,8 +15,8 @@ body {
   background-color: var(--bg-color);
   color: var(--text-main);
   font-family: var(--font-body);
-  font-size: 18px; 
-  line-height: 1.45; 
+  font-size: 18px;
+  line-height: 1.45;
   margin: 0;
   padding: 4rem 1.5rem;
   display: flex;
@@ -26,7 +26,7 @@ body {
 }
 
 main {
-  max-width: 42rem; 
+  max-width: 42rem;
   width: 100%;
 }
 
@@ -50,7 +50,8 @@ nav a {
   cursor: pointer;
 }
 
-nav a:hover, nav a.active {
+nav a:hover,
+nav a.active {
   color: var(--text-main);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -73,12 +74,21 @@ nav a.active {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* --- Typography & Links --- */
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--font-ui);
   font-weight: 600;
   color: var(--text-main);
@@ -118,22 +128,24 @@ li {
 }
 
 a {
-  color: var(--link-color);
+  color: var(--text-main);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-color: #cccccc;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.15em;
+  transition: text-decoration-color 0.2s ease, text-decoration-thickness 0.2s ease;
 }
 
 a:hover {
-  color: var(--link-hover);
-  text-decoration-thickness: 2px;
+  color: var(--text-main);
+  text-decoration-color: #999999;
 }
 
 .sc {
   font-variant-caps: all-small-caps;
   font-weight: 500;
   letter-spacing: 0.03em;
-  text-transform: lowercase; 
+  text-transform: lowercase;
   font-variant: small-caps;
 }
 
@@ -160,7 +172,7 @@ a:hover {
 
 /* --- Publications / General Items Section --- */
 .list-item {
-  margin-bottom: 2.5rem; 
+  margin-bottom: 2.5rem;
 }
 
 .item-title {
@@ -232,11 +244,13 @@ a:hover {
     gap: 0.25rem;
     margin-bottom: 1.5rem;
   }
+
   .news-date {
     text-align: left;
     padding-top: 0;
   }
 }
+
 /* --- Cards --- */
 .card-grid {
   display: grid;
@@ -257,7 +271,7 @@ a:hover {
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
 }
 
 .card-img {
@@ -308,6 +322,7 @@ a:hover {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
 @media (max-width: 480px) {
   .card-grid {
     grid-template-columns: 1fr;
@@ -328,6 +343,7 @@ a:hover {
 .year-heading {
   position: relative;
 }
+
 .year-anchor {
   position: absolute;
   left: -1.75rem;
@@ -335,6 +351,7 @@ a:hover {
   text-decoration: none;
   font-weight: normal;
 }
+
 .year-anchor:hover {
   color: var(--text-main);
   text-decoration: none;
