@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 150" width="100%" height="100%">
+  <defs>
+    <filter id="paper-mottle" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="50" result="clouds"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.82  0 0 0 0 0.80  0 0 0 0 0.75  0 0 0 0.30 0" in="clouds" result="warmClouds"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="10" result="grain"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.20  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="grain" result="fineGrain"/>
+      <feMerge>
+        <feMergeNode in="warmClouds"/>
+        <feMergeNode in="fineGrain"/>
+      </feMerge>
+    </filter>
+
+    <filter id="watercolor" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="54" result="pigmentNoise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.45 0.60" in="pigmentNoise" result="alphaMod"/>
+      <feComposite in="SourceGraphic" in2="alphaMod" operator="in" result="mottled"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="27" result="edgeNoise"/>
+      <feDisplacementMap in="mottled" in2="edgeNoise" scale="3.8" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+      <feGaussianBlur in="displaced" stdDeviation="0.45"/>
+    </filter>
+
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="21" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="1.05" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="60%" stop-color="#ebe7df" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#dcd7cc" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Vintage Watercolour Paper Background -->
+  <rect width="330" height="150" fill="#f5f3ee"/>
+  <rect width="330" height="150" filter="url(#paper-mottle)"/>
+  <rect width="330" height="150" fill="url(#vignette)"/>
+
+  <!-- Watercolour Mountain Silhouette & Distant Background Peaks -->
+  <g filter="url(#watercolor)">
+    <!-- Distant pale background peaks -->
+    <path d="M 172 95 C 182 78, 190 64, 198 64 C 206 64, 214 78, 222 92 Z" fill="#cadbce" opacity="0.48"/>
+    <path d="M 254 80 C 262 64, 268 56, 274 56 C 280 56, 286 68, 292 86 Z" fill="#cadbce" opacity="0.45"/>
+
+    <!-- Main foreground mountain range wash -->
+    <path d="M 118 118 C 138 118, 152 78, 166 78 C 176 78, 182 94, 190 94 C 206 94, 220 34, 232 34 C 244 34, 252 74, 262 74 C 268 74, 272 66, 277 66 C 285 66, 293 118, 302 118 Z" fill="#b4ccb6" opacity="0.86"/>
+
+    <!-- Tiny Summit Flag Pennant Fill -->
+    <polygon points="232,24 239,26.5 232,29" fill="#8fb394"/>
+  </g>
+
+  <!-- Hand-drawn Heartbeat-to-Mountain Ridge & Summit Flagpole -->
+  <g filter="url(#ink)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tiny Summit Flagpole -->
+    <path d="M 232 34 L 232 24" stroke="#232220" stroke-width="0.9"/>
+    <path d="M 232 24 L 238.5 26.5 L 232 29" stroke="#5e7d63" stroke-width="0.7" opacity="0.8"/>
+
+    <!-- Whisper-thin ghost echo line along the ridge -->
+    <path d="M 120 118 C 140 118, 153 76, 167 76 C 177 76, 183 92, 191 92 C 207 92, 221 32, 233 32 C 245 32, 253 72, 263 72 C 269 72, 273 64, 278 64 C 286 64, 294 118, 303 118" stroke="#232220" stroke-width="0.4" opacity="0.22"/>
+
+    <!-- Main Continuous Line: 3 ECG Heartbeat Spikes -> 3-Peak Mountain Ridge -->
+    <path d="M 26 118 L 41 118 L 43 116 L 45 119 L 47 109 L 49 122 L 51 117 L 54 118 L 65 118 L 67 116 L 69 119 L 71 105 L 73 123 L 75 116 L 78 118 L 90 118 L 92 116 L 94 119 L 96 102 L 98 123 L 100 116 L 103 118 L 118 118 C 138 118, 152 78, 166 78 C 176 78, 182 94, 190 94 C 206 94, 220 34, 232 34 C 244 34, 252 74, 262 74 C 268 74, 272 66, 277 66 C 285 66, 293 118, 302 118 L 308 118" stroke="#232220" stroke-width="1.15"/>
+  </g>
+</svg>

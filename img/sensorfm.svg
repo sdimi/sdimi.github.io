@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 150" width="100%" height="100%">
+  <defs>
+    <!-- Soft mottled watercolour paper background filter -->
+    <filter id="paper-mottle" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="10" result="clouds"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.82  0 0 0 0 0.80  0 0 0 0 0.75  0 0 0 0.30 0" in="clouds" result="warmClouds"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="2" result="grain"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.20  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="grain" result="fineGrain"/>
+      <feMerge>
+        <feMergeNode in="warmClouds"/>
+        <feMergeNode in="fineGrain"/>
+      </feMerge>
+    </filter>
+
+    <!-- Watercolour pigment wash filter (organic bleeding edges + mottled pigment density) -->
+    <filter id="watercolor" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="14" result="pigmentNoise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.42 0.62" in="pigmentNoise" result="alphaMod"/>
+      <feComposite in="SourceGraphic" in2="alphaMod" operator="in" result="mottled"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="7" result="edgeNoise"/>
+      <feDisplacementMap in="mottled" in2="edgeNoise" scale="4.2" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+      <feGaussianBlur in="displaced" stdDeviation="0.45"/>
+    </filter>
+
+    <!-- Delicate hand-drawn ink pen filter -->
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="3" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="60%" stop-color="#ebe7df" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#dcd7cc" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Vintage Watercolour Paper Background -->
+  <rect width="330" height="150" fill="#f5f3ee"/>
+  <rect width="330" height="150" filter="url(#paper-mottle)"/>
+  <rect width="330" height="150" fill="url(#vignette)"/>
+
+  <!-- Right Watercolour Circle Wash -->
+  <g filter="url(#watercolor)">
+    <circle cx="273" cy="75" r="24" fill="#c5d7c6" opacity="0.65"/>
+    <circle cx="277" cy="74" r="18" fill="#a8c1ab" opacity="0.72"/>
+  </g>
+
+  <!-- Hand-drawn Ink Traces & Circle Outline -->
+  <g filter="url(#ink)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Whisper-thin ghost sketch lines -->
+    <path d="M 38 45 C 44 39, 48 50, 55 43 C 62 37, 68 48, 76 44 C 84 40, 92 46, 102 44" stroke="#232220" stroke-width="0.45" opacity="0.25"/>
+    <path d="M 124 44 C 132 37, 138 51, 146 43 C 154 36, 162 50, 170 42 C 178 35, 184 49, 192 43 C 198 39, 204 46, 210 46 C 228 52, 244 65, 261 70" stroke="#232220" stroke-width="0.45" opacity="0.25"/>
+    <ellipse cx="272" cy="74.5" rx="27.5" ry="26.5" stroke="#232220" stroke-width="0.45" opacity="0.28"/>
+
+    <!-- Trace 1 (Top oscillating wave with dotted pastel gap) -->
+    <path d="M 37 46 C 41 46, 44 39, 48 44 C 52 49, 56 40, 61 44 C 66 48, 71 42, 77 44 C 83 46, 89 41, 95 44 C 98 45, 101 44, 103 43" stroke="#232220" stroke-width="1.05"/>
+    <path d="M 107 43 C 112 45, 117 41, 122 44" stroke="#7fa384" stroke-width="1.15" stroke-dasharray="0.8 3.6"/>
+    <path d="M 125 43 C 130 37, 136 49, 142 43 C 148 37, 154 49, 161 43 C 168 37, 174 50, 181 42 C 187 36, 193 48, 199 43 C 204 39, 208 46, 213 46 C 230 53, 245 66, 262 70.5" stroke="#232220" stroke-width="1.05"/>
+
+    <!-- Trace 2 (Second trace: flat + brisk spiky burst + dotted gaps) -->
+    <path d="M 44 63 L 61 63" stroke="#232220" stroke-width="1.05"/>
+    <path d="M 65 63 L 74 63" stroke="#7fa384" stroke-width="1.15" stroke-dasharray="0.8 3.6"/>
+    <path d="M 78 63 C 88 62, 98 64, 110 63 L 113 58 L 116 67 L 120 57 L 124 68 L 128 57 L 132 68 L 136 57 L 140 66 L 143 61 L 148 63" stroke="#232220" stroke-width="1.05"/>
+    <path d="M 152 63 L 164 63" stroke="#7fa384" stroke-width="1.15" stroke-dasharray="0.8 3.6"/>
+    <path d="M 167 63 C 185 62, 202 63, 216 65 C 220 66, 222 69, 226 67 C 230 65, 233 70, 237 69 C 245 71, 254 72, 264 73.2" stroke="#232220" stroke-width="1.05"/>
+
+    <!-- Trace 3 (Third trace: gentle long-wave undulation + dotted gap) -->
+    <path d="M 35 84 C 52 84, 66 76, 84 79 C 98 81, 110 80, 123 85" stroke="#232220" stroke-width="1.05"/>
+    <path d="M 127 86 C 135 87, 143 87, 150 86" stroke="#7fa384" stroke-width="1.15" stroke-dasharray="0.8 3.6"/>
+    <path d="M 154 85 C 170 88, 184 82, 198 79 C 214 77, 238 79, 261 76" stroke="#232220" stroke-width="1.05"/>
+    <path d="M 154 86.5 C 170 89.5, 184 83.5, 198 80.5 C 214 78.5, 238 80, 261 76.8" stroke="#232220" stroke-width="0.45" opacity="0.28"/>
+
+    <!-- Trace 4 (Bottom step/square-wave trace + dotted steps) -->
+    <path d="M 42 101 L 51 101 L 52 96 L 73 96" stroke="#232220" stroke-width="1.05"/>
+    <path d="M 76 96 L 85 96 L 86 103 L 94 103" stroke="#7fa384" stroke-width="1.15" stroke-dasharray="0.8 3.4"/>
+    <path d="M 96 103 L 101 103 L 102 97 L 118 97 L 119 105 L 135 105 L 136 100 L 150 100 L 151 98 L 167 98" stroke="#232220" stroke-width="1.05"/>
+    <path d="M 171 103 L 184 103" stroke="#7fa384" stroke-width="1.15" stroke-dasharray="0.8 3.4"/>
+    <path d="M 186 103 L 188 97 L 204 97 L 206 99 C 224 91, 242 82, 260 79" stroke="#232220" stroke-width="1.05"/>
+
+    <!-- Right Circle Primary Hand-Drawn Ring -->
+    <circle cx="272.5" cy="75" r="26.5" stroke="#232220" stroke-width="0.9"/>
+  </g>
+</svg>

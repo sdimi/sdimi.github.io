@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 150" width="100%" height="100%">
+  <defs>
+    <filter id="paper-mottle" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="60" result="clouds"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.82  0 0 0 0 0.80  0 0 0 0 0.75  0 0 0 0.30 0" in="clouds" result="warmClouds"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="12" result="grain"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.20  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="grain" result="fineGrain"/>
+      <feMerge>
+        <feMergeNode in="warmClouds"/>
+        <feMergeNode in="fineGrain"/>
+      </feMerge>
+    </filter>
+
+    <filter id="watercolor" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="4" seed="64" result="pigmentNoise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.45 0.60" in="pigmentNoise" result="alphaMod"/>
+      <feComposite in="SourceGraphic" in2="alphaMod" operator="in" result="mottled"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="31" result="edgeNoise"/>
+      <feDisplacementMap in="mottled" in2="edgeNoise" scale="4.2" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+      <feGaussianBlur in="displaced" stdDeviation="0.45"/>
+    </filter>
+
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="25" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="1.05" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="60%" stop-color="#ebe7df" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#dcd7cc" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Vintage Watercolour Paper Background -->
+  <rect width="330" height="150" fill="#f5f3ee"/>
+  <rect width="330" height="150" filter="url(#paper-mottle)"/>
+  <rect width="330" height="150" fill="url(#vignette)"/>
+
+  <!-- 3 Soft Watercolour Pastel Cluster Blobs on the Right -->
+  <g filter="url(#watercolor)">
+    <ellipse cx="235" cy="42" rx="18" ry="15" transform="rotate(-10 235 42)" fill="#c2d6c4" opacity="0.72"/>
+    <ellipse cx="290" cy="68" rx="17" ry="19" transform="rotate(8 290 68)" fill="#b4ccb6" opacity="0.85"/>
+    <ellipse cx="249" cy="105" rx="19" ry="16" transform="rotate(5 249 105)" fill="#b8ceb9" opacity="0.80"/>
+  </g>
+
+  <!-- Hand-drawn Wave on Left -> Dissolving Dots in Middle -> Clustered Dots on Right -->
+  <g filter="url(#ink)">
+    <!-- Continuous Oscillating Wave on the Left -->
+    <path d="M 28 86 C 34 84, 37 66, 42 66 C 47 66, 51 88, 56 88 C 60 88, 62 56, 65 56 C 68 56, 71 91, 74 91 C 77 91, 80 62, 83 62 C 86 62, 89 84, 93 84 C 98 84, 103 62, 108 62 C 112 62, 115 76, 118 82" fill="none" stroke="#232220" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Scattered Dissolving Dots Across the Middle -->
+    <g fill="#232220">
+      <circle cx="122" cy="89" r="1.2"/>
+      <circle cx="128" cy="76" r="1.1"/>
+      <circle cx="134" cy="58" r="1.1"/>
+      <circle cx="144" cy="71" r="1.2"/>
+      <circle cx="151" cy="89" r="1.1"/>
+      <circle cx="156" cy="63" r="1.0"/>
+      <circle cx="166" cy="72" r="1.1"/>
+      <circle cx="167" cy="64" r="1.1"/>
+      <circle cx="182" cy="86" r="1.1"/>
+      <circle cx="187" cy="87" r="1.2"/>
+      <circle cx="196" cy="56" r="1.2"/>
+      <circle cx="204" cy="54" r="1.2"/>
+      <circle cx="218" cy="100" r="1.2"/>
+      <circle cx="224" cy="102" r="1.1"/>
+
+      <!-- Cluster 1 Dots (Top-Left Pastel Blob, cx=235, cy=42) -->
+      <circle cx="226" cy="48" r="1.2"/>
+      <circle cx="231" cy="30" r="1.5"/>
+      <circle cx="235" cy="31" r="1.1"/>
+      <circle cx="239" cy="39" r="1.4"/>
+      <circle cx="238" cy="43" r="1.2"/>
+      <circle cx="243" cy="45" r="1.5"/>
+      <circle cx="231" cy="52" r="1.2"/>
+      <circle cx="235" cy="55" r="1.3"/>
+      <circle cx="241" cy="52" r="1.0"/>
+
+      <!-- Cluster 2 Dots (Middle-Right Pastel Blob, cx=290, cy=68) -->
+      <circle cx="283" cy="76" r="1.2"/>
+      <circle cx="286" cy="69" r="1.5"/>
+      <circle cx="289" cy="61" r="1.2"/>
+      <circle cx="294" cy="59" r="1.2"/>
+      <circle cx="292" cy="68" r="1.3"/>
+      <circle cx="297" cy="66" r="1.5"/>
+      <circle cx="299" cy="72" r="1.0"/>
+
+      <!-- Cluster 3 Dots (Bottom-Left Pastel Blob, cx=249, cy=105) -->
+      <circle cx="236" cy="98" r="1.1"/>
+      <circle cx="245" cy="100" r="1.3"/>
+      <circle cx="244" cy="109" r="1.4"/>
+      <circle cx="243" cy="117" r="1.3"/>
+      <circle cx="250" cy="102" r="1.4"/>
+      <circle cx="254" cy="105" r="1.5"/>
+      <circle cx="251" cy="112" r="1.1"/>
+    </g>
+  </g>
+</svg>

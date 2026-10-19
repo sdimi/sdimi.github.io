@@ -73,4 +73,25 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   }
+
+  // Reveal the single-stroke footer timeline once when scrolled into view for the first time
+  const footerEl = document.querySelector('.life-footer');
+  const strokePath = document.getElementById('life-timeline-stroke');
+  if (footerEl && strokePath) {
+    const totalLen = strokePath.getTotalLength();
+    strokePath.style.strokeDasharray = `${totalLen}`;
+    strokePath.style.strokeDashoffset = `${totalLen}`;
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          strokePath.style.transition = 'stroke-dashoffset 2.8s cubic-bezier(0.35, 0, 0.25, 1)';
+          strokePath.style.strokeDashoffset = '0';
+          obs.disconnect();
+        }
+      });
+    }, { threshold: 0.2 });
+
+    observer.observe(footerEl);
+  }
 });

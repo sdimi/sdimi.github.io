@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 150" width="100%" height="100%">
+  <defs>
+    <filter id="paper-mottle" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="40" result="clouds"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.82  0 0 0 0 0.80  0 0 0 0 0.75  0 0 0 0.30 0" in="clouds" result="warmClouds"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="8" result="grain"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.20  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="grain" result="fineGrain"/>
+      <feMerge>
+        <feMergeNode in="warmClouds"/>
+        <feMergeNode in="fineGrain"/>
+      </feMerge>
+    </filter>
+
+    <filter id="watercolor" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="44" result="pigmentNoise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.45 0.60" in="pigmentNoise" result="alphaMod"/>
+      <feComposite in="SourceGraphic" in2="alphaMod" operator="in" result="mottled"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="21" result="edgeNoise"/>
+      <feDisplacementMap in="mottled" in2="edgeNoise" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+      <feGaussianBlur in="displaced" stdDeviation="0.45"/>
+    </filter>
+
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="16" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="0.45" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="60%" stop-color="#ebe7df" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#dcd7cc" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Vintage Watercolour Paper Background -->
+  <rect width="330" height="150" fill="#f5f3ee"/>
+  <rect width="330" height="150" filter="url(#paper-mottle)"/>
+  <rect width="330" height="150" fill="url(#vignette)"/>
+
+  <!-- Watercolour Pastel Lung Lobes -->
+  <g filter="url(#watercolor)">
+    <!-- Left Lung Lobe -->
+    <path d="M 155 39 C 145 39, 134 55, 131 78 C 128 100, 129 122, 134 126 C 140 129, 148 121, 156 121 C 160 121, 161 102, 160 82 C 159 60, 161 39, 155 39 Z" fill="#b4ccb6" opacity="0.85"/>
+    <!-- Right Lung Lobe -->
+    <path d="M 175 39 C 185 39, 196 55, 199 78 C 202 100, 201 122, 196 126 C 190 129, 182 121, 174 121 C 170 121, 169 102, 170 82 C 171 60, 169 39, 175 39 Z" fill="#b4ccb6" opacity="0.85"/>
+  </g>
+
+  <!-- Hand-drawn Trachea, Acoustic Spindles Inside Lungs, and Quiet Baselines -->
+  <g filter="url(#ink)" fill="none" stroke="#232220" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Y-shaped Trachea / Bronchi -->
+    <path d="M 165 30 L 165 52" stroke-width="0.95"/>
+    <path d="M 165 52 L 154 64" stroke-width="0.95"/>
+    <path d="M 165 52 L 176 64" stroke-width="0.95"/>
+
+    <!-- Left Quiet Baseline with Tiny Organic Tremor -->
+    <path d="M 28 86 L 64 86 C 68 85.2, 72 86.8, 76 86 L 106 86 C 110 85.3, 114 86.7, 118 86 L 123 85.5" stroke-width="0.65" opacity="0.78"/>
+
+    <!-- Right Quiet Baseline with Tiny Organic Tremor -->
+    <path d="M 207 85.5 L 214 86 C 218 84.8, 222 87, 226 86 L 258 86 C 262 85.3, 266 86.7, 270 86 L 302 86" stroke-width="0.65" opacity="0.78"/>
+
+    <!-- Acoustic Waveform Bars Inside Left Lung Lobe -->
+    <g stroke-width="0.72" opacity="0.86">
+      <line x1="133" y1="81" x2="133" y2="90"/>
+      <line x1="135" y1="75" x2="135" y2="95"/>
+      <line x1="137" y1="71" x2="137" y2="100"/>
+      <line x1="139" y1="66" x2="139" y2="104"/>
+      <line x1="141" y1="68" x2="141" y2="102"/>
+      <line x1="143" y1="60" x2="143" y2="111"/>
+      <line x1="145" y1="66" x2="145" y2="105"/>
+      <line x1="147" y1="62" x2="147" y2="108"/>
+      <line x1="149" y1="70" x2="149" y2="101"/>
+      <line x1="151" y1="73" x2="151" y2="98"/>
+      <line x1="153" y1="77" x2="153" y2="94"/>
+      <line x1="155" y1="81" x2="155" y2="90"/>
+    </g>
+
+    <!-- Acoustic Waveform Bars Inside Right Lung Lobe -->
+    <g stroke-width="0.72" opacity="0.86">
+      <line x1="175" y1="81" x2="175" y2="90"/>
+      <line x1="177" y1="77" x2="177" y2="94"/>
+      <line x1="179" y1="73" x2="179" y2="98"/>
+      <line x1="181" y1="70" x2="181" y2="101"/>
+      <line x1="183" y1="62" x2="183" y2="108"/>
+      <line x1="185" y1="66" x2="185" y2="105"/>
+      <line x1="187" y1="60" x2="187" y2="111"/>
+      <line x1="189" y1="68" x2="189" y2="102"/>
+      <line x1="191" y1="66" x2="191" y2="104"/>
+      <line x1="193" y1="71" x2="193" y2="100"/>
+      <line x1="195" y1="75" x2="195" y2="95"/>
+      <line x1="197" y1="81" x2="197" y2="90"/>
+    </g>
+  </g>
+</svg>
