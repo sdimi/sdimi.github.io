@@ -36,6 +36,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const targetLink = document.querySelector(`#main-nav a[data-target="${hashTarget}"]`);
     if (targetLink) {
       targetLink.click();
+    } else {
+      const anchorEl = document.getElementById(hashTarget);
+      const parentSection = anchorEl ? anchorEl.closest('.page-section') : null;
+      if (parentSection) {
+        const sectionLink = document.querySelector(`#main-nav a[data-target="${parentSection.id}"]`);
+        if (sectionLink) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          sectionLink.classList.add('active');
+          sections.forEach(s => s.classList.toggle('active', s === parentSection));
+          anchorEl.scrollIntoView();
+        }
+      }
     }
   }
 
